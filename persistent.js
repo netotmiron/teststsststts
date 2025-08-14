@@ -1,4 +1,4 @@
-﻿async function messageHandler(request, sender, sendResponse) {
+async function messageHandler(request, sender, sendResponse) {
 	if (request.type === "setupPing") {
 		sendResponse({ type: "pong" });
 	}
@@ -55,9 +55,9 @@ async function delayedInjection(intervalMS_arg = 0) {
                 chrome.scripting.executeScript({
                     target: target,
                     files: [
-                        "/js/lib/jquery-3.3.1.min.js",
-                        "/js/utils.js",
-                        "/js/app.js"
+                        "jquery-3.3.1.min.js",
+                        "utils.js",
+                        "app.js"
                     ],
                 });
 			});
