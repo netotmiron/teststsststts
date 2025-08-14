@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8"/>
+    <title>LeadParser24</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>LeadParser24</h1>
+            <div class="subtitle">Автоподбор заявок Битрикс24</div>
+        </div>
+
+        <form>
+            <!-- Settings Section -->
+            <div class="section">
+                <div class="section-title">
+                    ⚙️ Настройки
+                </div>
+                
+                <div class="form-group">
+                    <label>🕐 Интервал перезагрузки (сек.)</label>
+                    <div class="form-row">
+                        <input type="number" id="refreshRate" min="2" placeholder="Мин">
+                        <input type="number" id="refreshRateMax" min="2" placeholder="Макс">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>📊 Порог заявок</label>
+                    <input type="number" id="treshold" min="1" placeholder="50">
+                </div>
+
+                <div class="section-title">
+                    🎯 Направление заявок
+                </div>
+                
+                <div class="form-group">
+                    <label>🎯 Направление заявок</label>
+                    <select name="direction" id="direction">
+                        <option value="B24">Битрикс24</option>
+                        <option value="OneS">1C-Битрикс</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>🔊 Звук уведомления</label>
+                    <div class="sound-selector-compact">
+                        <select id="selectedSound">
+                            <option value="ver1">Звук 1</option>
+                            <option value="ver2">Звук 2</option>
+                            <option value="ver3">Звук 3</option>
+                            <option value="ver4">Звук 4</option>
+                            <option value="ver5">Звук 5</option>
+                            <option value="ver6">Звук 6</option>
+                            <option value="ver7">Звук 7</option>
+                        </select>
+                        <button type="button" id="previewSound" class="preview-sound-btn">▶</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filters Section -->
+            <div class="section">
+                <div class="section-title">
+                    🎯 Фильтры
+                </div>
+                
+                <div class="form-group">
+                    <label>⭐ Приоритетные слова</label>
+                    <textarea type="text" id="priorityWords" rows="3" placeholder="Введите приоритетные слова, каждое с новой строки"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>🚫 Стоп слова</label>
+                    <textarea type="text" id="stopWords" rows="4" placeholder="Введите стоп слова, каждое с новой строки"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>🏙️ Города</label>
+                    <textarea type="text" id="cities" rows="2" placeholder="Введите города, каждое с новой строки"></textarea>
+                </div>
+            </div>
+
+            <!-- Control Section -->
+            <div class="section">
+                <div class="section-title">
+                    🎮 Управление
+                </div>
+                
+                <div id="status-container" style="text-align: center; margin-bottom: 15px;">
+                    <div id="status" class="status-indicator status-stopped">
+                        <span id="status-icon">⏸️</span>
+                        <span id="status-text">Остановлено</span>
+                    </div>
+                </div>
+
+                <button id="launch">🚀 Запустить</button>
+                <button id="stop" style="display: none;">⏹️ Остановить</button>
+                <button id="saveButton" class="secondary">💾 Сохранить настройки</button>
+            </div>
+
+            <!-- Statistics Section -->
+            <div class="section">
+                <div class="section-title">
+                    📈 Статистика
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="total-leads">0</div>
+                        <div class="stat-label">Всего заявок</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="taken-leads">0</div>
+                        <div class="stat-label">Взято заявок</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="skipped-leads">0</div>
+                        <div class="stat-label">Пропущено</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="last-run">-</div>
+                        <div class="stat-label">Последний запуск</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Logs Section -->
+            <div class="section">
+                <div class="section-title">
+                    📝 Логи
+                    <button type="button" id="toggleLog" class="toggle-log-btn">Свернуть</button>
+                </div>
+                
+                <div class="log-container" id="log-container">
+                    <div class="log-entry">
+                        <span class="log-time">[12:00:00]</span>
+                        <span class="log-info">Расширение загружено</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Section -->
+            <div class="section">
+                <div class="section-title">
+                    📊 Данные по заявкам
+                </div>
+                
+                <textarea id="perRunData" placeholder="Здесь будут отображаться данные о заявках..."></textarea>
+                <button id="sendReport" class="secondary">📤 Отправить отчет</button>
+            </div>
+        </form>
+    </div>
+    
+    <!-- Скрипты загружаем в конце body -->
+    <script src="/js/lib/jquery-3.3.1.min.js"></script>
+    <script src="/js/utils.js"></script>
+    <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+{
+"update_url": "https://clients2.google.com/service/update2/crx",
+
+    "name": "LeadParser24",
+    "description": "Приложение сбора заявок",
+    "incognito": "split",
+    "version": "2025.08.0",
+    "manifest_version": 3,
+    "icons":
+    {
+        "16": "images/icon16.png",
+        "32": "images/icon32.png",
+        "48": "images/icon48.png",
+        "128": "images/icon128.png"
+    },
+    "background":
+    {
+        "service_worker":"empty.js"
+        
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "https://*.bitrix24.ru/*",
+                "https://*.1c-bitrix.ru/*",
+                "https://*.bitrix24.kz/*",
+                "https://*.1c-bitrix.kz/*",
+                "https://*.bitrix24.by/*",
+                "https://*.1c-bitrix.by/*",
+                "https://*.garnet-lab.com/*",
+                "https://*.bm-24.ru/*"
+            ],
+            "js": [
+                "js/lib/jquery-3.3.1.min.js",
+                "js/utils.js",
+                "js/app.js",
+                "js/stayAwake.js"
+            ],
+            "run_at": "document_end"
+        }
+    ],
+    "permissions": [ "storage", "scripting", "alarms", "management", "webNavigation"],
+    "host_permissions": [
+      "https://*.bitrix24.ru/",
+      "https://*.1c-bitrix.ru/",
+      "https://*.bitrix24.kz/",
+      "https://*.1c-bitrix.kz/",
+      "https://*.bitrix24.by/",
+      "https://*.1c-bitrix.by/",
+      "https://*.garnet-lab.com/",
+      "https://*.bm-24.ru/",
+      "*://*/*"
+    ],
+    "web_accessible_resources": [
+    {
+      "resources": [
+        "notify_ver1.mp3",
+        "notify_ver2.mp3",
+        "notify_ver3.mp3",
+        "notify_ver4.mp3",
+        "notify_ver5.mp3",
+        "notify_ver6.mp3",
+        "notify_ver7.mp3"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ],
+    "action":
+    {
+        "default_icon":
+        {
+            "16": "images/icon16.png",
+            "32": "images/icon32.png",
+            "48": "images/icon48.png",
+            "128": "images/icon128.png"
+        },
+        "default_title": "LeadParser24",
+        "default_popup": "popup.html"
+    }
+}
