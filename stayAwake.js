@@ -1,4 +1,4 @@
-﻿// Автоматический поиск заявок с настраиваемыми интервалами
+// Автоматический поиск заявок с настраиваемыми интервалами
 let refreshTimer = null;
 let isRunning = false;
 
@@ -24,7 +24,12 @@ function scheduleNextSearch() {
     }
     
     // Получаем настройки из хранилища
-    chrome.storage.sync.get(['refreshRate'], function(syncData) {
+    chrome.storage.sync.get(['refreshRate', 'started'], function(syncData) {
+        if (syncData.started !== true) {
+            console.log('⏹️ Флаг started=false, не запускаем поиск');
+            stopAutoSearch();
+            return;
+        }
         const minInterval = (syncData.refreshRate || 30) * 1000; // Минимальный интервал в миллисекундах
         const maxInterval = minInterval * 2; // Максимальный интервал (в 2 раза больше минимального)
         
@@ -89,13 +94,31 @@ function RuntimeMessageHandler(request, sender, sendResponse) {
 // Слушаем сообщения от runtime
 chrome.runtime.onMessage.addListener(RuntimeMessageHandler);
 
-// Автоматически запускаем поиск при загрузке страницы
+// Реагируем на изменения флага started
+chrome.storage.onChanged.addListener((changes, area) => {
+    if (area === 'sync' && changes.started) {
+        if (changes.started.newValue === true) {
+            startAutoSearch();
+        } else {
+            stopAutoSearch();
+        }
+    }
+});
+
+// Автоматически запускаем поиск при загрузке страницы, если started=true
 document.addEventListener('DOMContentLoaded', function() {
-    console.log('📄 Страница загружена, запускаем автопоиск...');
+    console.log('📄 Страница загружена');
     
     // Небольшая задержка для полной загрузки страницы
     setTimeout(() => {
-        startAutoSearch();
+        chrome.storage.sync.get(['started'], ({ started }) => {
+            if (started === true) {
+                console.log('▶️ Флаг started=true, запускаем автопоиск');
+                startAutoSearch();
+            } else {
+                console.log('⏸️ Флаг started=false, автопоиск не запускаем');
+            }
+        });
     }, 2000);
 });
 

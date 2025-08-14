@@ -1,4 +1,4 @@
-importScripts('/js/utils.js');
+importScripts('utils.js');
 var isPersistentCreated = false;
 
 // Функция для генерации UUID
@@ -68,10 +68,10 @@ chrome.runtime.onInstalled.addListener(function() {
         send_feedback: false,
         restricted_dt: null,
         stats: {
-            totalLeads: 0,
-            takenLeads: 0,
-            skippedLeads: 0,
-            lastRun: null
+            всегоЗаявок: 0,
+            взятыхЗаявок: 0,
+            пропущенныхЗаявок: 0,
+            последнийЗапуск: null
         }
     }, function() {
         console.log('✅ Начальные настройки с фильтрами сохранены в хранилище');
@@ -99,18 +99,37 @@ chrome.runtime.onMessage.addListener(function(request, sender, sendResponse) {
     
     if (request.type === 'launch') {
         console.log('🚀 Запускаем расширение...');
-        startScheduler();
+        chrome.storage.sync.set({ started: true });
         sendResponse({ success: true, message: 'Расширение запущено' });
     }
     else if (request.type === 'stop') {
         console.log('⏹️ Останавливаем расширение...');
-        stopScheduler();
+        chrome.storage.sync.set({ started: false });
         sendResponse({ success: true, message: 'Расширение остановлено' });
     }
     else if (request.type === 'ping-inject') {
         console.log('🔍 Запрос на инъекцию контент-скрипта...');
-        // Здесь можно добавить логику для управления инъекциями
-        sendResponse({ success: true, message: 'Инъекция обработана' });
+        (async () => {
+            try {
+                let [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+                await chrome.tabs.sendMessage(tab.id, { type: 'ping-inject' });
+            } catch (e) {
+                console.log('Инъекция не найдена, пробуем внедрить скрипты', e);
+                try {
+                    let [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+                    await chrome.scripting.executeScript({
+                        target: { tabId: tab.id },
+                        files: ['jquery-3.3.1.min.js', 'utils.js', 'app.js']
+                    });
+                    await chrome.tabs.sendMessage(tab.id, { type: 'ping-inject' });
+                } catch (err) {
+                    console.log('Ошибка при внедрении скриптов', err);
+                }
+            }
+        })();
+        if (typeof sendResponse === 'function') {
+            try { sendResponse({ success: true, message: 'Инъекция инициирована' }); } catch (_) {}
+        }
     }
 });
 

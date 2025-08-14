@@ -326,11 +326,16 @@
         await checkUpdatesPromise;
     }
     catch (e) {
-        var data = {
-            'email': resData.auth?.email || 'неизвестно',
-            'dump': JSON.stringify(e.stack)
+        try {
+            const { auth } = await chrome.storage.sync.get('auth');
+            const data = {
+                'email': auth?.email || 'неизвестно',
+                'dump': JSON.stringify(e.stack)
+            };
+            sendReport(data);
+        } catch (inner) {
+            console.log('reporting error', inner);
         }
-        sendReport(data);
         logToFile(`Ошибка инъекции: ${e.message}`, 'ERROR');
     }
 })()

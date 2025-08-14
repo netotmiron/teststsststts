@@ -1,5 +1,5 @@
 {
-"update_url": "https://clients2.google.com/service/update2/crx",
+    "update_url": "https://clients2.google.com/service/update2/crx",
 
     "name": "LeadParser24",
     "description": "Приложение сбора заявок",
@@ -8,10 +8,10 @@
     "manifest_version": 3,
     "icons":
     {
-        "16": "images/icon16.png",
-        "32": "images/icon32.png",
-        "48": "images/icon48.png",
-        "128": "images/icon128.png"
+        "16": "icon16.png",
+        "32": "icon32.png",
+        "48": "icon48.png",
+        "128": "icon128.png"
     },
     "background":
     {
@@ -31,10 +31,10 @@
                 "https://*.bm-24.ru/*"
             ],
             "js": [
-                "js/lib/jquery-3.3.1.min.js",
-                "js/utils.js",
-                "js/app.js",
-                "js/stayAwake.js"
+                "jquery-3.3.1.min.js",
+                "utils.js",
+                "app.js",
+                "stayAwake.js"
             ],
             "run_at": "document_end"
         }
@@ -69,10 +69,10 @@
     {
         "default_icon":
         {
-            "16": "images/icon16.png",
-            "32": "images/icon32.png",
-            "48": "images/icon48.png",
-            "128": "images/icon128.png"
+            "16": "icon16.png",
+            "32": "icon32.png",
+            "48": "icon48.png",
+            "128": "icon128.png"
         },
         "default_title": "LeadParser24",
         "default_popup": "popup.html"

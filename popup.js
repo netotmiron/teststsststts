@@ -1,4 +1,4 @@
-﻿// Константы для интерфейса
+// Константы для интерфейса
 const НАСТРОЙКИ = {
     "textArea": [
         "priorityWords",
@@ -245,7 +245,7 @@ document.addEventListener('DOMContentLoaded', function() {
     $("#launch")[0].addEventListener('click', async (e) => {
         e.preventDefault();
         try {
-            await chrome.runtime.sendMessage({ greeting: "launch" });
+            await chrome.runtime.sendMessage({ type: "launch" });
             обновитьСтатус(true);
             статистика.последнийЗапуск = new Date().toLocaleTimeString();
             обновитьСтатистику();
@@ -259,7 +259,7 @@ document.addEventListener('DOMContentLoaded', function() {
     $("#stop")[0].addEventListener('click', async (e) => {
         e.preventDefault();
         try {
-            await chrome.runtime.sendMessage({ greeting: "stop" });
+            await chrome.runtime.sendMessage({ type: "stop" });
             обновитьСтатус(false);
             добавитьЛог('Автоподбор остановлен', УРОВНИ_ЛОГА.ПРЕДУПРЕЖДЕНИЕ);
         } catch (error) {
